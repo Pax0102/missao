@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Missão Proteção — Conheça seus Direitos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1136;
+    --bg2:#1A1D57;
+    --bg2-soft:#20245F;
+    --card:#FBFAFF;
+    --card-soft:#F1EFFB;
+    --ink:#1B1F52;
+    --ink-soft:#5B5F8C;
+    --line: rgba(255,255,255,.14);
+    --line-soft: rgba(27,31,82,.12);
+
+    --teal:#2FE6C8;
+    --gold:#FFC94D;
+    --coral:#FF6F6F;
+    --violet:#9B8CFF;
+    --emerald:#4ADE80;
+    --orange:#FF9F5A;
+
+    --font-display:'Baloo 2', system-ui, sans-serif;
+    --font-body:'Inter', system-ui, sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% -10%, rgba(47,230,200,.20), transparent 45%),
+      radial-gradient(circle at 100% 10%, rgba(155,140,255,.20), transparent 40%),
+      radial-gradient(circle at 50% 120%, rgba(255,201,77,.12), transparent 50%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+  h1,h2,h3,.display{font-family:var(--font-display); letter-spacing:.2px;}
+  button{font-family:var(--font-body); cursor:pointer;}
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
+    outline:3px solid var(--teal);
+    outline-offset:3px;
+  }
+
+  #app{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 18px 60px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---------- HEADER / HUD ---------- */
+  .hud{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; margin-bottom:18px;
+  }
+  .hud-brand{
+    display:flex; align-items:center; gap:10px; color:#fff;
+  }
+  .hud-brand svg{width:30px;height:30px;flex-shrink:0;}
+  .hud-brand span{font-family:var(--font-display); font-weight:800; font-size:15px; letter-spacing:.5px; color:#fff; opacity:.92;}
+  .hud-score{
+    display:flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.08);
+    border:1px solid var(--line);
+    padding:7px 14px 7px 10px;
+    border-radius:999px;
+    color:#fff;
+  }
+  .hud-score .coin{width:20px;height:20px;flex-shrink:0;}
+  .hud-score b{font-family:var(--font-mono); font-size:16px; font-weight:700;}
+  .gear-btn{
+    background:rgba(255,255,255,.08); border:1px solid var(--line); color:#fff;
+    width:36px;height:36px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px; transition:transform .2s ease, background .2s ease;
+  }
+  .gear-btn:hover{background:rgba(255,255,255,.16); transform:rotate(35deg);}
+
+  /* progress pips */
+  .pips{display:flex; gap:6px; margin-bottom:22px;}
+  .pip{
+    flex:1; height:8px; border-radius:999px;
+    background:rgba(255,255,255,.10);
+    border:1px solid var(--line);
+    position:relative; overflow:hidden;
+  }
+  .pip.done{background:var(--pc); border-color:var(--pc); box-shadow:0 0 10px var(--pc);}
+  .pip.current::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
+    animation:sweep 1.6s ease-in-out infinite;
+  }
+  @keyframes sweep{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+
+  /* ---------- CARD ---------- */
+  .card{
+    background:var(--card);
+    border-radius:24px;
+    padding:28px 26px;
+    box-shadow:0 20px 50px rgba(6,7,30,.45), 0 2px 0 rgba(255,255,255,.6) inset;
+    animation:rise .45s cubic-bezier(.2,.8,.2,1);
+    flex:1;
+    display:flex; flex-direction:column;
+  }
+  @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--font-display); font-weight:700; font-size:12.5px;
+    text-transform:uppercase; letter-spacing:.06em;
+    color:#fff; background:var(--pc, var(--teal));
+    padding:6px 12px; border-radius:999px; width:max-content;
+    margin-bottom:14px;
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro-shield-wrap{display:flex; justify-content:center; margin:6px 0 18px;}
+  .intro h1{
+    font-size:clamp(28px,7vw,38px); color:#fff; text-align:center; margin:0 0 6px;
+    line-height:1.05;
+  }
+  .intro .sub{
+    text-align:center; color:rgba(255,255,255,.75); font-size:15px; margin:0 0 26px;
+    max-width:480px; margin-left:auto; margin-right:auto;
+  }
+  .legend{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px;
+  }
+  .legend-item{
+    background:var(--card-soft); border:1px solid var(--line-soft);
+    border-radius:14px; padding:10px 12px;
+    font-size:12.5px; color:var(--ink-soft); display:flex; flex-direction:column; gap:2px;
+  }
+  .legend-item b{color:var(--ink); font-size:15px; font-family:var(--font-mono);}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-weight:700; font-size:13.5px; margin-bottom:7px; color:var(--ink);}
+  .field input[type=text]{
+    width:100%; padding:13px 16px; border-radius:12px; border:2px solid var(--line-soft);
+    font-size:15px; font-family:var(--font-body); background:#fff; color:var(--ink);
+    transition:border-color .15s ease;
+  }
+  .field input[type=text]:focus{border-color:var(--teal); outline:none;}
+  .hint{font-size:11.5px; color:var(--ink-soft); margin-top:6px;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    border:none; border-radius:14px; padding:15px 20px; font-weight:800;
+    font-family:var(--font-display); font-size:16px; letter-spacing:.2px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:transform .12s ease, box-shadow .12s ease, opacity .15s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{
+    background:linear-gradient(135deg, var(--pc, var(--teal)), color-mix(in srgb, var(--pc, var(--teal)) 70%, #6C5CE7));
+    color:#0F1136; box-shadow:0 10px 24px -8px var(--pc, var(--teal));
+  }
+  .btn-primary:disabled{opacity:.4; box-shadow:none; cursor:not-allowed;}
+  .btn-ghost{
+    background:transparent; border:2px solid var(--line-soft); color:var(--ink);
+  }
+  .btn-block{width:100%;}
+
+  /* ---------- BRIEFING ---------- */
+  .briefing-icon{
+    width:74px; height:74px; border-radius:20px;
+    background:var(--pc); display:flex; align-items:center; justify-content:center;
+    font-size:34px; margin-bottom:16px; box-shadow:0 12px 24px -8px var(--pc);
+  }
+  .briefing h2{font-size:24px; margin:0 0 8px; color:var(--ink);}
+  .briefing p{font-size:14.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 20px;}
+  .briefing .tag{
+    display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700;
+    background:var(--card-soft); padding:8px 12px; border-radius:10px; margin-bottom:22px;
+    color:var(--ink);
+  }
+
+  /* ---------- QUESTION ---------- */
+  .q-meta{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+  .q-meta .count{font-size:12.5px; font-weight:700; color:var(--ink-soft);}
+  .q-meta .pts{
+    font-family:var(--font-mono); font-weight:700; font-size:12.5px;
+    background:var(--card-soft); padding:5px 10px; border-radius:8px; color:var(--pc);
+  }
+  .q-text{font-size:19px; font-weight:700; line-height:1.4; margin:0 0 20px; color:var(--ink);}
+  .situacao-box{
+    background:var(--card-soft); border-left:4px solid var(--pc);
+    padding:12px 14px; border-radius:0 12px 12px 0; font-size:13.5px; color:var(--ink-soft);
+    margin-bottom:18px; line-height:1.5;
+  }
+
+  .options{display:flex; flex-direction:column; gap:10px; margin-bottom:8px;}
+  .opt{
+    text-align:left; background:#fff; border:2px solid var(--line-soft);
+    border-radius:14px; padding:14px 16px; font-size:14.5px; font-weight:600;
+    color:var(--ink); display:flex; align-items:center; gap:12px;
+    transition:border-color .12s ease, background .12s ease, transform .12s ease;
+  }
+  .opt .badge{
+    width:26px; height:26px; border-radius:8px; background:var(--card-soft);
+    display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800;
+    flex-shrink:0; color:var(--ink-soft); font-family:var(--font-mono);
+  }
+  .opt:hover:not(:disabled){border-color:var(--pc); transform:translateY(-1px);}
+  .opt:disabled{cursor:default;}
+  .opt.selected{border-color:var(--pc); background:var(--card-soft);}
+  .opt.correct{border-color:var(--emerald); background:rgba(74,222,128,.14);}
+  .opt.correct .badge{background:var(--emerald); color:#0F1136;}
+  .opt.wrong{border-color:var(--coral); background:rgba(255,111,111,.12);}
+  .opt.wrong .badge{background:var(--coral); color:#fff;}
+
+  .vf-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:8px;}
+  .vf-btn{
+    padding:22px 10px; border-radius:16px; border:2px solid var(--line-soft); background:#fff;
+    font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--ink);
+    transition:border-color .12s ease, background .12s ease, transform .12s ease;
+  }
+  .vf-btn:hover:not(:disabled){transform:translateY(-2px); border-color:var(--pc);}
+  .vf-btn.correct{border-color:var(--emerald); background:rgba(74,222,128,.14); color:#1B7A44;}
+  .vf-btn.wrong{border-color:var(--coral); background:rgba(255,111,111,.12); color:#B23A3A;}
+
+  .text-answer textarea{
+    width:100%; min-height:90px; border-radius:14px; border:2px solid var(--line-soft);
+    padding:14px 16px; font-family:var(--font-body); font-size:14.5px; resize:vertical; color:var(--ink);
+  }
+  .text-answer textarea:focus{border-color:var(--pc); outline:none;}
+
+  .feedback{
+    margin-top:14px; padding:14px 16px; border-radius:14px; font-size:13.5px; line-height:1.55;
+    animation:pop .3s cubic-bezier(.2,.9,.3,1.3);
+    display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{background:rgba(74,222,128,.14); color:#1B7A44; border:1px solid rgba(74,222,128,.4);}
+  .feedback.no{background:rgba(255,111,111,.12); color:#B23A3A; border:1px solid rgba(255,111,111,.35);}
+  @keyframes pop{from{opacity:0; transform:scale(.96);} to{opacity:1; transform:scale(1);}}
+
+  .actions{margin-top:20px; display:flex; justify-content:flex-end;}
+
+  /* ---------- PHASE RESULT ---------- */
+  .result-hero{text-align:center; padding:8px 0 4px;}
+  .result-hero .big-pts{
+    font-family:var(--font-mono); font-weight:700; font-size:44px; color:var(--pc);
+    display:block; margin:8px 0 2px;
+  }
+  .breakdown{display:flex; flex-direction:column; gap:8px; margin:18px 0;}
+  .breakdown-row{
+    display:flex; align-items:center; gap:10px; background:var(--card-soft);
+    border-radius:12px; padding:9px 12px; font-size:13px;
+  }
+  .breakdown-row .ic{width:20px; text-align:center; flex-shrink:0;}
+  .breakdown-row .txt{flex:1; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .breakdown-row .pt{font-family:var(--font-mono); font-weight:700; color:var(--ink);}
+
+  .webhook-status{
+    display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink-soft);
+    background:var(--card-soft); padding:10px 12px; border-radius:10px; margin-top:6px;
+  }
+  .dot{width:8px;height:8px;border-radius:50%; background:#ccc; flex-shrink:0;}
+  .dot.loading{background:var(--gold); animation:blink 1s infinite;}
+  .dot.ok{background:var(--emerald);}
+  .dot.err{background:var(--coral);}
+  @keyframes blink{50%{opacity:.3;}}
+
+  /* ---------- FINAL ---------- */
+  .final-shield-wrap{display:flex; justify-content:center; margin:4px 0 10px;}
+  .final h2{text-align:center; font-size:26px; margin:0 0 2px; color:var(--ink);}
+  .final .titulo{
+    text-align:center; font-family:var(--font-display); font-weight:800; font-size:19px;
+    color:var(--pc, var(--gold)); margin-bottom:4px;
+  }
+  .final .score-final{
+    text-align:center; font-family:var(--font-mono); font-weight:700; font-size:15px;
+    color:var(--ink-soft); margin-bottom:18px;
+  }
+  .quote{
+    text-align:center; font-style:italic; color:var(--ink-soft); font-size:13.5px;
+    padding:14px 10px; border-top:1px dashed var(--line-soft); border-bottom:1px dashed var(--line-soft);
+    margin:18px 0; line-height:1.6;
+  }
+  .cert{
+    border:2px dashed var(--line-soft); border-radius:16px; padding:20px; margin:18px 0;
+    text-align:center; background:var(--card-soft);
+  }
+  .cert .agent-name{font-family:var(--font-display); font-size:22px; font-weight:800; color:var(--ink); margin:6px 0;}
+  .cert small{color:var(--ink-soft); font-size:11px;}
+
+  /* ---------- MODAL ---------- */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(10,11,40,.6); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; padding:20px; z-index:50;
+  }
+  .modal-backdrop.show{display:flex;}
+  .modal{
+    background:var(--card); border-radius:20px; padding:24px; max-width:420px; width:100%;
+    animation:pop .25s ease;
+  }
+  .modal h3{margin:0 0 6px; font-size:19px; color:var(--ink);}
+  .modal p{font-size:13px; color:var(--ink-soft); line-height:1.5; margin:0 0 16px;}
+  .modal .row{display:flex; gap:10px; margin-top:16px;}
+  .modal .row .btn{flex:1; font-size:14px; padding:12px;}
+  .modal-status{font-size:12px; margin-top:10px; min-height:16px; color:var(--ink-soft);}
+
+  footer.note{
+    text-align:center; color:rgba(255,255,255,.4); font-size:11px; margin-top:22px;
+  }
+
+  @media (max-width:420px){
+    .card{padding:22px 18px;}
+    .legend{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3>🔗 Webhook do Discord</h3>
+    <p>Cole aqui a URL do webhook do canal do Discord. As respostas de cada fase serão enviadas automaticamente, separadas por aluno e por bloco.</p>
+    <input type="text" id="webhookInput" placeholder="https://discord.com/api/webhooks/..." style="width:100%;padding:12px 14px;border-radius:10px;border:2px solid var(--line-soft);font-size:13px;font-family:var(--font-mono);">
+    <div class="modal-status" id="modalStatus"></div>
+    <div class="row">
+      <button class="btn btn-ghost" onclick="testWebhook()">Testar</button>
+      <button class="btn btn-primary" onclick="saveWebhook()">Salvar</button>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost btn-block" onclick="closeModal()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   MISSÃO PROTEÇÃO — dados das fases e perguntas
+   Baseado no roteiro "Missão Proteção — ECA" fornecido.
+   ============================================================ */
+
+const FASES = [
+  {
+    id:1, cor:'teal', icone:'📖', nome:'Conheça seus Direitos',
+    tipoLabel:'Resposta correta', tipoPts:'10 pts cada',
+    briefing:'Toda missão começa pelo básico: saber quais são os seus direitos. Nesta fase você vai relembrar o que o ECA garante para crianças e adolescentes.',
+    perguntas:[
+      {tipo:'mc', enunciado:'Quem é considerado adolescente pelo ECA?',
+        opcoes:['Pessoa de 10 a 17 anos','Pessoa entre 12 e 18 anos','Pessoa entre 13 e 21 anos','Pessoa entre 14 e 18 anos'],
+        correta:1, pontos:10, explicacao:'O ECA define adolescente como a pessoa entre 12 e 18 anos de idade.'},
+      {tipo:'mc', enunciado:'O ECA garante direitos como:',
+        opcoes:['Educação, saúde, respeito e dignidade','Apenas educação','Apenas saúde','Somente lazer'],
+        correta:0, pontos:10, explicacao:'O ECA garante um conjunto amplo de direitos, incluindo educação, saúde, respeito e dignidade.'},
+      {tipo:'mc', enunciado:'Crianças e adolescentes devem ser protegidos contra:',
+        opcoes:['Negligência e violência','Discriminação','Exploração e crueldade','Todas as alternativas'],
+        correta:3, pontos:10, explicacao:'A proteção cobre todas essas situações: negligência, discriminação, exploração, crueldade e violência.'},
+      {tipo:'mc', enunciado:'O direito ao respeito significa, entre outras coisas:',
+        opcoes:['Poder humilhar outras pessoas','Ter sua integridade física, psíquica e moral preservada','Nunca precisar respeitar regras','Fazer tudo o que quiser'],
+        correta:1, pontos:10, explicacao:'Respeito é ter sua integridade física, psíquica e moral preservada — e também respeitar a dos outros.'},
+      {tipo:'mc', enunciado:'A educação é importante porque ajuda no:',
+        opcoes:['Desenvolvimento da pessoa e preparação para a cidadania','Isolamento dos adolescentes','Aumento das desigualdades','Afastamento da comunidade'],
+        correta:0, pontos:10, explicacao:'A educação prepara para a cidadania e para o desenvolvimento pleno da pessoa.'},
+    ]
+  },
+  {
+    id:2, cor:'gold', icone:'⚖️', nome:'Verdadeiro ou Falso',
+    tipoLabel:'Resposta correta', tipoPts:'10 pts cada',
+    briefing:'Nem tudo o que parece óbvio é verdade. Nesta fase você vai testar o que realmente sabe sobre violência e proteção.',
+    perguntas:[
+      {tipo:'vf', enunciado:'Violência é somente quando alguém bate em outra pessoa.',
+        correta:false, pontos:10, explicacao:'Falso. A violência pode ser física, psicológica, digital, entre outras formas.'},
+      {tipo:'vf', enunciado:'Humilhar constantemente uma pessoa pode ser uma forma de violência psicológica.',
+        correta:true, pontos:10, explicacao:'Verdadeiro. Humilhações repetidas machucam mesmo sem deixar marcas visíveis.'},
+      {tipo:'vf', enunciado:'Fazer ameaças pela internet não pode causar danos porque acontece apenas no ambiente digital.',
+        correta:false, pontos:10, explicacao:'Falso. A violência digital causa danos reais — emocionais, psicológicos e, às vezes, físicos.'},
+      {tipo:'vf', enunciado:'Todos têm o dever de respeitar a dignidade e os direitos de crianças e adolescentes.',
+        correta:true, pontos:10, explicacao:'Verdadeiro. Esse dever é de toda a sociedade, não só da família ou da escola.'},
+      {tipo:'vf', enunciado:'Quando alguém sofre violência, a culpa é sempre da vítima.',
+        correta:false, pontos:10, explicacao:'Falso. A vítima nunca tem culpa — ela merece acolhimento, proteção e apoio.'},
+    ]
+  },
+  {
+    id:3, cor:'coral', icone:'🧭', nome:'E Agora? Situações do Cotidiano',
+    tipoLabel:'Desafio de situação', tipoPts:'15 pts cada',
+    briefing:'Aqui a missão fica mais real. Você vai enfrentar situações do dia a dia e decidir qual é a atitude mais segura para proteger a si e aos outros.',
+    perguntas:[
+      {tipo:'mc', situacao:'Um colega está sendo constantemente humilhado.', enunciado:'O que fazer?',
+        opcoes:['Participar','Gravar para rir','Apoiar e procurar ajuda de um adulto ou da escola','Espalhar nas redes'],
+        correta:2, pontos:15, explicacao:'O caminho seguro é apoiar quem está sofrendo e buscar ajuda de um adulto de confiança ou da escola.'},
+      {tipo:'mc', situacao:'Você recebe mensagens ameaçadoras pela internet.', enunciado:'Qual atitude é mais segura?',
+        opcoes:['Responder com ameaças','Procurar uma pessoa de confiança e pedir ajuda','Compartilhar sua senha','Marcar encontro sozinho'],
+        correta:1, pontos:15, explicacao:'Procurar uma pessoa de confiança e pedir ajuda é sempre a atitude mais segura diante de ameaças.'},
+      {tipo:'mc', situacao:'Um amigo conta que está com medo de voltar para casa, mas pede segredo.', enunciado:'O que fazer?',
+        opcoes:['Prometer segredo em qualquer situação','Ignorar','Levar a sério e procurar um adulto ou serviço de proteção','Contar para todos'],
+        correta:2, pontos:15, explicacao:'Situações de risco não devem ser enfrentadas sozinhas — leve a sério e busque um adulto ou serviço de proteção.'},
+      {tipo:'mc', situacao:'Um adolescente compartilha uma foto de outra pessoa sem autorização para zombar dela.', enunciado:'Isso pode:',
+        opcoes:['Ser apenas brincadeira','Causar humilhação e violar respeito e dignidade','Ser obrigatório entre amigos','Não ter importância'],
+        correta:1, pontos:15, explicacao:'Compartilhar sem autorização para zombar causa humilhação real e viola o respeito e a dignidade da pessoa.'},
+      {tipo:'mc', situacao:'Durante uma discussão, dois colegas ficam agressivos.', enunciado:'Qual atitude é mais segura?',
+        opcoes:['Incentivar','Filmar para publicar','Buscar ajuda de um adulto responsável','Fazer ameaças'],
+        correta:2, pontos:15, explicacao:'O ideal é buscar a ajuda de um adulto responsável, em vez de incentivar, filmar ou piorar o conflito.'},
+    ]
+  },
+  {
+    id:4, cor:'violet', icone:'📜', nome:'Artigos do ECA em Ação',
+    tipoLabel:'Resposta correta', tipoPts:'10 pts cada',
+    briefing:'Toda lei tem seus artigos-chave. Nesta fase você vai conhecer alguns dos artigos do ECA que garantem proteção e dignidade.',
+    perguntas:[
+      {tipo:'mc', enunciado:'Qual artigo afirma que crianças e adolescentes devem ser protegidos contra negligência, discriminação, exploração, violência, crueldade e opressão?',
+        opcoes:['Art. 5º','Art. 15','Art. 53','Art. 70'],
+        correta:0, pontos:10, explicacao:'É o Art. 5º do ECA que estabelece essa proteção ampla.'},
+      {tipo:'mc', enunciado:'Qual artigo trata do direito à liberdade, ao respeito e à dignidade?',
+        opcoes:['Art. 15','Art. 18','Art. 53','Art. 70'],
+        correta:0, pontos:10, explicacao:'O Art. 15 garante o direito à liberdade, ao respeito e à dignidade.'},
+      {tipo:'mc', enunciado:'O artigo 17 do ECA protege principalmente:',
+        opcoes:['A integridade física, psíquica e moral','Somente bens materiais','Apenas o direito ao voto','Somente o direito ao trabalho'],
+        correta:0, pontos:10, explicacao:'O Art. 17 protege a integridade física, psíquica e moral da criança e do adolescente.'},
+      {tipo:'mc', enunciado:'O artigo 18 estabelece que é dever de todos:',
+        opcoes:['Respeitar apenas os próprios direitos','Zelar pela dignidade e proteger contra tratamento desumano, violento, aterrorizante, vexatório ou constrangedor','Permitir qualquer punição','Ignorar situações de violência'],
+        correta:1, pontos:10, explicacao:'O Art. 18 diz que é dever de todos zelar pela dignidade, protegendo contra qualquer tratamento desumano ou violento.'},
+      {tipo:'mc', enunciado:'O artigo 70 do ECA determina que:',
+        opcoes:['Apenas a família deve prevenir violações','É dever de todos prevenir ameaça ou violação dos direitos da criança e do adolescente','Somente a escola deve agir','Adolescentes devem resolver tudo sozinhos'],
+        correta:1, pontos:10, explicacao:'O Art. 70 estabelece que prevenir ameaças ou violações de direitos é dever de todos.'},
+    ]
+  },
+  {
+    id:5, cor:'emerald', icone:'🛡️', nome:'Missão Final: Agente da Proteção',
+    tipoLabel:'Decisão de proteção', tipoPts:'20 pts cada',
+    briefing:'Última etapa antes do bônus. Aqui suas decisões pesam mais — são elas que mostram se você está pronto para ser um Agente da Proteção.',
+    perguntas:[
+      {tipo:'mc', situacao:'Um colega diz: "Não vou contar para ninguém porque ninguém vai acreditar em mim."', enunciado:'O que você pode fazer?',
+        opcoes:['Dizer para esquecer','Escutar sem julgar, apoiar e ajudar a procurar uma pessoa de confiança','Espalhar a história','Obrigar a falar com todos'],
+        correta:1, pontos:20, explicacao:'Escutar sem julgar e ajudar a buscar uma pessoa de confiança mostra apoio real, sem forçar nem expor.'},
+      {tipo:'mc', enunciado:'O que significa prevenir a violência?',
+        opcoes:['Esperar algo grave acontecer','Reconhecer riscos, promover respeito e buscar ajuda','Resolver conflitos com agressividade','Ignorar sinais'],
+        correta:1, pontos:20, explicacao:'Prevenir é reconhecer riscos cedo, promover respeito no dia a dia e buscar ajuda quando necessário.'},
+      {tipo:'mc', enunciado:'Qual atitude ajuda a construir um ambiente mais seguro?',
+        opcoes:['Respeitar diferenças','Resolver conflitos pelo diálogo','Procurar ajuda quando necessário','Todas as alternativas'],
+        correta:3, pontos:20, explicacao:'Todas essas atitudes, juntas, ajudam a construir ambientes mais seguros.'},
+      {tipo:'mc', enunciado:'Uma pessoa tem o direito de dizer "não" quando algo a deixa desconfortável ou ultrapassa seus limites?',
+        opcoes:['Sim','Não'],
+        correta:0, pontos:20, explicacao:'Sim! Toda pessoa tem o direito de dizer não e ter seus limites respeitados.'},
+      {tipo:'mc', enunciado:'A melhor forma de agir diante de violência ou risco é:',
+        opcoes:['Enfrentar sozinho','Guardar segredo sempre','Procurar pessoas e serviços que possam oferecer proteção','Revidar'],
+        correta:2, pontos:20, explicacao:'Buscar pessoas e serviços de proteção é sempre mais seguro do que enfrentar sozinho ou guardar segredo.'},
+    ]
+  },
+  {
+    id:6, cor:'orange', icone:'⭐', nome:'Desafio dos Guardiões', bonus:true,
+    tipoLabel:'Bônus por fase', tipoPts:'10 a 20 pts',
+    briefing:'Fase bônus! Um último desafio para fechar sua missão com chave de ouro e provar que você é um verdadeiro guardião dos direitos.',
+    perguntas:[
+      {tipo:'mc', enunciado:'O respeito aos direitos humanos começa:',
+        opcoes:['Apenas na vida adulta','Nas relações do dia a dia, respeitando a dignidade de cada pessoa','Somente na escola','Apenas quando existe punição'],
+        correta:1, pontos:10, explicacao:'O respeito começa nas relações do dia a dia — em pequenas atitudes constantes.'},
+      {tipo:'mc', enunciado:'Se você presencia uma situação de humilhação, uma atitude de proteção pode ser:',
+        opcoes:['Incentivar','Registrar e divulgar','Não participar da agressão e buscar ajuda de forma segura','Fazer comentários ofensivos'],
+        correta:2, pontos:10, explicacao:'Não participar da agressão e buscar ajuda de forma segura protege a vítima sem expor ninguém.'},
+      {tipo:'mc', enunciado:'Bullying pode envolver:',
+        opcoes:['Humilhações e agressões repetidas','Intimidação','Exclusão intencional','Todas as alternativas'],
+        correta:3, pontos:10, explicacao:'O bullying pode aparecer de várias formas: humilhação, intimidação e exclusão repetidas.'},
+      {tipo:'mc', enunciado:'No ambiente digital, uma atitude de prevenção é:',
+        opcoes:['Pensar antes de compartilhar conteúdos','Respeitar a privacidade','Não divulgar conteúdos para humilhar alguém','Todas as alternativas'],
+        correta:3, pontos:10, explicacao:'Prevenção no digital envolve pensar antes de postar, respeitar a privacidade e nunca usar conteúdo para humilhar.'},
+      {tipo:'text', enunciado:'Complete a missão: DIREITOS + RESPEITO + PROTEÇÃO = ________',
+        sugestao:'UM MUNDO MAIS SEGURO PARA TODOS!', pontos:20,
+        explicacao:'Nossa sugestão para completar essa equação: "UM MUNDO MAIS SEGURO PARA TODOS!" — mas sua própria resposta também vale, o importante é refletir.'},
+    ]
+  }
+];
+
+const CORES = {
+  teal:'#2FE6C8', gold:'#FFC94D', coral:'#FF6F6F',
+  violet:'#9B8CFF', emerald:'#4ADE80', orange:'#FF9F5A'
+};
+
+const TITULOS = [
+  {min:0,   max:100, nome:'Aprendiz da Proteção', icone:'🌱'},
+  {min:101, max:180, nome:'Defensor dos Direitos', icone:'📘'},
+  {min:181, max:250, nome:'Guardião do Respeito',  icone:'🕊️'},
+  {min:251, max:99999,nome:'Agente da Proteção',   icone:'🛡️'},
+];
+
+/* ============================================================
+   ESTADO
+   ============================================================ */
+const state = {
+  screen:'intro',      // intro | briefing | question | phaseResult | final
+  agentName:'',
+  faseIdx:0,
+  qIdx:0,
+  totalScore:0,
+  phaseScores:[],
+  answers:{},           // {faseId: [ {enunciado, respostaTexto, correta, pontos} ]}
+  answered:false,
+  lastSelection:null,
+  webhookStatus:null,   // null | 'loading' | 'ok' | 'err'
+};
+
+function faseAtual(){ return FASES[state.faseIdx]; }
+function corAtual(){ return CORES[faseAtual().cor]; }
+
+/* ============================================================
+   ESCUDO SVG (elemento de assinatura visual)
+   ============================================================ */
+function shieldSVG(litColors, size){
+  size = size || 220;
+  const outline = 'rgba(255,255,255,.25)';
+  const wedges = [
+    {pts:'150,150 150,20 262.6,85', key:0},
+    {pts:'150,150 262.6,85 262.6,215', key:1},
+    {pts:'150,150 262.6,215 150,280', key:2},
+    {pts:'150,150 150,280 37.4,215', key:3},
+    {pts:'150,150 37.4,215 37.4,85', key:4},
+    {pts:'150,150 37.4,85 150,20', key:5},
+  ];
+  let polys = wedges.map((w,i)=>{
+    const fill = litColors[i] ? litColors[i] : 'rgba(255,255,255,.06)';
+    const glow = litColors[i] ? `filter:drop-shadow(0 0 6px ${litColors[i]});` : '';
+    return `<polygon points="${w.pts}" fill="${fill}" stroke="${outline}" stroke-width="1.5" style="transition:fill .4s ease;${glow}"/>`;
+  }).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <path d="M150 8 L272 78 V190 C272 250 220 280 150 296 C80 280 28 250 28 190 V78 Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"/>
+    ${polys}
+    <circle cx="150" cy="150" r="10" fill="rgba(255,255,255,.85)"/>
+  </svg>`;
+}
+
+/* ============================================================
+   RENDER — HEADER
+   ============================================================ */
+function renderHUD(showPips){
+  const pips = FASES.map((f,i)=>{
+    let cls='pip';
+    if(i < state.faseIdx || (state.screen==='final')) cls+=' done';
+    else if(i === state.faseIdx && state.screen!=='intro') cls+=' current';
+    const c = CORES[f.cor];
+    return `<div class="${cls}" style="--pc:${c}"></div>`;
+  }).join('');
+
+  return `
+  <div class="hud">
+    <div class="hud-brand">
+      ${shieldSVG([], 30)}
+      <span>MISSÃO PROTEÇÃO</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <div class="hud-score">
+        <svg class="coin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFC94D"/><text x="12" y="16" font-size="11" font-weight="800" text-anchor="middle" fill="#1B1F52">P</text></svg>
+        <b>${state.totalScore}</b>
+      </div>
+      <button class="gear-btn" onclick="openModal()" title="Configurar webhook do Discord" aria-label="Configurações">⚙️</button>
+    </div>
+  </div>
+  ${showPips ? `<div class="pips">${pips}</div>` : ''}
+  `;
+}
+
+/* ============================================================
+   RENDER — INTRO
+   ============================================================ */
+function renderIntro(){
+  return `
+  ${renderHUD(false)}
+  <div class="card intro">
+    <div class="intro-shield-wrap">${shieldSVG([], 130)}</div>
+    <h1>Missão Proteção</h1>
+    <p class="sub">Conheça seus direitos. Faça escolhas seguras. Ajude a construir um mundo sem violência.</p>
+
+    <div class="legend">
+      <div class="legend-item"><b>+10</b>Resposta correta</div>
+      <div class="legend-item"><b>+15</b>Desafio de situação</div>
+      <div class="legend-item"><b>+20</b>Decisão de proteção</div>
+      <div class="legend-item"><b>+10–20</b>Bônus por fase</div>
+    </div>
+
+    <div class="field">
+      <label for="nameInput">Como podemos te chamar, agente?</label>
+      <input type="text" id="nameInput" placeholder="Digite seu nome" maxlength="40" value="${state.agentName}">
+      <div class="hint">São 5 fases + 1 fase bônus. Suas respostas de cada fase são enviadas para o Discord da turma.</div>
+    </div>
+
+    <button class="btn btn-primary btn-block" onclick="iniciarMissao()">🚀 Iniciar Missão</button>
+  </div>
+  <footer class="note">Baseado no Estatuto da Criança e do Adolescente (ECA) — conteúdo educativo</footer>
+  `;
+}
+
+function iniciarMissao(){
+  const val = document.getElementById('nameInput').value.trim();
+  state.agentName = val || 'Agente Anônimo';
+  state.faseIdx = 0;
+  state.screen = 'briefing';
+  render();
+}
+
+/* ============================================================
+   RENDER — BRIEFING DE FASE
+   ============================================================ */
+function renderBriefing(){
+  const f = faseAtual();
+  const c = corAtual();
+  return `
+  ${renderHUD(true)}
+  <div class="card briefing" style="--pc:${c}">
+    <span class="eyebrow">Fase ${f.id} de ${FASES.length}${f.bonus ? ' · Bônus' : ''}</span>
+    <div class="briefing-icon">${f.icone}</div>
+    <h2>${f.nome}</h2>
+    <p>${f.briefing}</p>
+    <div class="tag">🎯 ${f.tipoLabel} · ${f.tipoPts}</div>
+    <button class="btn btn-primary btn-block" onclick="comecarFase()">Começar Fase</button>
+  </div>
+  `;
+}
+
+function comecarFase(){
+  state.qIdx = 0;
+  state.answered = false;
+  state.screen = 'question';
+  if(!state.answers[faseAtual().id]) state.answers[faseAtual().id] = [];
+  render();
+}
+
+/* ============================================================
+   RENDER — PERGUNTA
+   ============================================================ */
+function renderQuestion(){
+  const f = faseAtual();
+  const c = corAtual();
+  const q = f.perguntas[state.qIdx];
+  const totalQ = f.perguntas.length;
+
+  let situacaoHtml = q.situacao ? `<div class="situacao-box" style="border-color:${c}">📍 ${q.situacao}</div>` : '';
+  let bodyHtml = '';
+
+  if(q.tipo === 'mc'){
+    const letras = ['A','B','C','D'];
+    bodyHtml = `<div class="options" id="optionsWrap">` +
+      q.opcoes.map((op,i)=>`
+        <button class="opt" data-i="${i}" onclick="responderMC(${i})">
+          <span class="badge">${letras[i]}</span><span>${op}</span>
+        </button>`).join('') +
+      `</div>`;
+  } else if(q.tipo === 'vf'){
+    bodyHtml = `<div class="vf-row" id="optionsWrap">
+        <button class="vf-btn" data-v="true" onclick="responderVF(true)">✅ Verdadeiro</button>
+        <button class="vf-btn" data-v="false" onclick="responderVF(false)">❌ Falso</button>
+      </div>`;
+  } else if(q.tipo === 'text'){
+    bodyHtml = `<div class="text-answer">
+        <textarea id="textInput" placeholder="Escreva sua resposta..."></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="responderTexto()">Confirmar resposta</button>`;
+  }
+
+  return `
+  ${renderHUD(true)}
+  <div class="card" style="--pc:${c}">
+    <span class="eyebrow">${f.icone} ${f.nome}</span>
+    <div class="q-meta">
+      <span class="count">Pergunta ${state.qIdx+1} de ${totalQ}</span>
+      <span class="pts">+${q.pontos} pts</span>
+    </div>
+    ${situacaoHtml}
+    <p class="q-text">${q.enunciado}</p>
+    ${bodyHtml}
+    <div class="feedback" id="feedbackBox"></div>
+    <div class="actions" id="actionsWrap"></div>
+  </div>
+  `;
+}
+
+function registrarResposta(respostaLabel, correta, pontos, explicacao){
+  const f = faseAtual();
+  const q = f.perguntas[state.qIdx];
+  state.answers[f.id].push({
+    enunciado: q.enunciado,
+    resposta: respostaLabel,
+    correta: correta,
+    pontos: pontos
+  });
+  if(correta) state.totalScore += pontos;
+  mostrarFeedback(correta, explicacao, pontos);
+  atualizarScoreHUD();
+}
+
+function atualizarScoreHUD(){
+  const el = document.querySelector('.hud-score b');
+  if(el) el.textContent = state.totalScore;
+}
+
+function mostrarFeedback(correta, explicacao, pontos){
+  const box = document.getElementById('feedbackBox');
+  box.className = 'feedback show ' + (correta ? 'ok' : 'no');
+  box.innerHTML = (correta ? `✅ <b>Certeza!</b> +${pontos} pts &mdash; ` : `💭 `) + explicacao;
+
+  const actions = document.getElementById('actionsWrap');
+  const f = faseAtual();
+  const isLast = state.qIdx === f.perguntas.length - 1;
+  actions.innerHTML = `<button class="btn btn-primary" onclick="proximaPergunta()">${isLast ? 'Ver resultado da fase' : 'Próxima'} →</button>`;
+}
+
+function responderMC(i){
+  if(state.answered) return;
+  state.answered = true;
+  const f = faseAtual();
+  const q = f.perguntas[state.qIdx];
+  const opts = document.querySelectorAll('#optionsWrap .opt');
+  opts.forEach((el,idx)=>{
+    el.disabled = true;
+    if(idx === q.correta) el.classList.add('correct');
+    if(idx === i && i !== q.correta) el.classList.add('wrong');
+    if(idx === i) el.classList.add('selected');
+  });
+  const letras = ['A','B','C','D'];
+  registrarResposta(`${letras[i]}) ${q.opcoes[i]}`, i === q.correta, q.pontos, q.explicacao);
+}
+
+function responderVF(v){
+  if(state.answered) return;
+  state.answered = true;
+  const f = faseAtual();
+  const q = f.perguntas[state.qIdx];
+  const btns = document.querySelectorAll('#optionsWrap .vf-btn');
+  btns.forEach(btn=>{
+    btn.disabled = true;
+    const val = btn.getAttribute('data-v') === 'true';
+    if(val === q.correta) btn.classList.add('correct');
+    if(val === v && v !== q.correta) btn.classList.add('wrong');
+  });
+  registrarResposta(v ? 'Verdadeiro' : 'Falso', v === q.correta, q.pontos, q.explicacao);
+}
+
+function responderTexto(){
+  if(state.answered) return;
+  const val = document.getElementById('textInput').value.trim();
+  if(!val){ document.getElementById('textInput').focus(); return; }
+  state.answered = true;
+  document.getElementById('textInput').disabled = true;
+  const f = faseAtual();
+  const q = f.perguntas[state.qIdx];
+  registrarResposta(val, true, q.pontos, q.explicacao);
+}
+
+function proximaPergunta(){
+  const f = faseAtual();
+  if(state.qIdx < f.perguntas.length - 1){
+    state.qIdx++;
+    state.answered = false;
+    render();
+  } else {
+    finalizarFase();
+  }
+}
+
+/* ============================================================
+   RESULTADO DE FASE + ENVIO PARA O DISCORD
+   ============================================================ */
+function finalizarFase(){
+  const f = faseAtual();
+  const respostas = state.answers[f.id] || [];
+  const subtotal = respostas.reduce((s,a)=> s + (a.correta ? a.pontos : 0), 0);
+  state.phaseScores[state.faseIdx] = subtotal;
+  state.screen = 'phaseResult';
+  state.webhookStatus = null;
+  render();
+  enviarFaseDiscord(f, respostas, subtotal);
+}
+
+function renderPhaseResult(){
+  const f = faseAtual();
+  const c = corAtual();
+  const respostas = state.answers[f.id] || [];
+  const subtotal = state.phaseScores[state.faseIdx] || 0;
+  const isLastFase = state.faseIdx === FASES.length - 1;
+
+  const rows = respostas.map((a,i)=>`
+    <div class="breakdown-row">
+      <span class="ic">${a.correta ? '✅' : '➖'}</span>
+      <span class="txt">${i+1}. ${a.enunciado}</span>
+      <span class="pt" style="color:${a.correta ? CORES.emerald : CORES.coral}">${a.correta ? '+'+a.pontos : '0'}</span>
+    </div>`).join('');
+
+  let statusHtml = '';
+  if(state.webhookStatus === 'loading') statusHtml = `<div class="webhook-status"><span class="dot loading"></span> Enviando respostas da fase para o Discord...</div>`;
+  else if(state.webhookStatus === 'ok') statusHtml = `<div class="webhook-status"><span class="dot ok"></span> Respostas enviadas ao Discord com sucesso.</div>`;
+  else if(state.webhookStatus === 'err') statusHtml = `<div class="webhook-status"><span class="dot err"></span> Não foi possível enviar ao Discord (verifique o webhook em ⚙️).</div>`;
+  else statusHtml = `<div class="webhook-status"><span class="dot"></span> Webhook não configurado — respostas não serão enviadas.</div>`;
+
+  return `
+  ${renderHUD(true)}
+  <div class="card" style="--pc:${c}">
+    <span class="eyebrow">${f.icone} Fase ${f.id} concluída</span>
+    <div class="result-hero">
+      <span style="font-size:13px;color:var(--ink-soft);">Você conquistou</span>
+      <span class="big-pts">+${subtotal} pts</span>
+    </div>
+    <div class="breakdown">${rows}</div>
+    ${statusHtml}
+    <button class="btn btn-primary btn-block" style="margin-top:18px;" onclick="${isLastFase ? 'irParaFinal()' : 'proximaFase()'}">
+      ${isLastFase ? '🏁 Ver resultado final' : 'Continuar missão →'}
+    </button>
+  </div>
+  `;
+}
+
+function proximaFase(){
+  state.faseIdx++;
+  state.screen = 'briefing';
+  render();
+}
+
+function irParaFinal(){
+  state.screen = 'final';
+  render();
+  enviarFinalDiscord();
+}
+
+/* ============================================================
+   TELA FINAL
+   ============================================================ */
+function classificacaoFinal(){
+  for(const t of TITULOS){
+    if(state.totalScore >= t.min && state.totalScore <= t.max) return t;
+  }
+  return TITULOS[TITULOS.length-1];
+}
+
+function renderFinal(){
+  const titulo = classificacaoFinal();
+  const litColors = FASES.map(f=>CORES[f.cor]);
+  const maxPossivel = FASES.reduce((s,f)=> s + f.perguntas.reduce((s2,q)=>s2+q.pontos,0), 0);
+
+  return `
+  ${renderHUD(true)}
+  <div class="card final">
+    <div class="final-shield-wrap">${shieldSVG(litColors, 150)}</div>
+    <h2>Missão concluída, ${state.agentName}!</h2>
+    <div class="titulo">${titulo.icone} ${titulo.nome}</div>
+    <div class="score-final">${state.totalScore} / ${maxPossivel} pts</div>
+
+    <div class="quote">
+      "Proteger é respeitar.<br>Respeitar é cuidar.<br>Pedir ajuda é um ato de coragem."
+    </div>
+
+    <div class="breakdown">
+      ${FASES.map((f,i)=>`
+        <div class="breakdown-row">
+          <span class="ic">${f.icone}</span>
+          <span class="txt">Fase ${f.id} — ${f.nome}</span>
+          <span class="pt">${state.phaseScores[i] || 0} pts</span>
+        </div>`).join('')}
+    </div>
+
+    <div class="cert">
+      <small>CERTIFICADO DE MISSÃO</small>
+      <div class="agent-name">${state.agentName}</div>
+      <div style="font-size:12.5px;color:var(--ink-soft);">concluiu a Missão Proteção como<br><b>${titulo.nome}</b></div>
+      <small>${new Date().toLocaleDateString('pt-BR')}</small>
+    </div>
+
+    <button class="btn btn-ghost btn-block" onclick="reiniciar()">🔄 Jogar novamente</button>
+  </div>
+  <footer class="note">Conheça seus direitos • Faça escolhas seguras • Ajude a construir um mundo sem violência</footer>
+  `;
+}
+
+function reiniciar(){
+  state.screen = 'intro';
+  state.faseIdx = 0;
+  state.qIdx = 0;
+  state.totalScore = 0;
+  state.phaseScores = [];
+  state.answers = {};
+  state.answered = false;
+  state.webhookStatus = null;
+  render();
+}
+
+/* ============================================================
+   DISCORD WEBHOOK
+   ============================================================ */
+function getWebhookUrl(){
+  return localStorage.getItem('mp_webhook_url') || '';
+}
+
+async function enviarFaseDiscord(fase, respostas, subtotal){
+  const url = getWebhookUrl();
+  if(!url){ state.webhookStatus = null; renderIfPhaseResult(); return; }
+
+  state.webhookStatus = 'loading';
+  renderIfPhaseResult();
+
+  const colorInt = parseInt(CORES[fase.cor].replace('#',''), 16);
+  const fields = respostas.map((a,i)=>({
+    name: `${i+1}. ${a.enunciado.slice(0,150)}`,
+    value: `Resposta: **${String(a.resposta).slice(0,200)}**\n${a.correta ? '✅ Correta' : '➖ Sem pontuação'} — ${a.correta ? '+' : ''}${a.correta ? a.pontos : 0} pts`,
+    inline:false
+  }));
+
+  const payload = {
+    username:'Missão Proteção 🛡️',
+    embeds:[{
+      title:`${fase.icone} Fase ${fase.id} — ${fase.nome}`,
+      description:`Agente: **${state.agentName}**`,
+      color:colorInt,
+      fields:fields,
+      footer:{text:`Subtotal da fase: ${subtotal} pts`},
+      timestamp:new Date().toISOString()
+    }]
+  };
+
+  try{
+    const res = await fetch(url, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    state.webhookStatus = (res.ok || res.status === 204) ? 'ok' : 'err';
+  }catch(e){
+    state.webhookStatus = 'err';
+  }
+  renderIfPhaseResult();
+}
+
+async function enviarFinalDiscord(){
+  const url = getWebhookUrl();
+  if(!url) return;
+  const titulo = classificacaoFinal();
+  const payload = {
+    username:'Missão Proteção 🛡️',
+    embeds:[{
+      title:`🏁 Missão concluída — ${state.agentName}`,
+      color:parseInt(CORES.emerald.replace('#',''),16),
+      fields:[
+        {name:'Pontuação total', value:`${state.totalScore} pts`, inline:true},
+        {name:'Título conquistado', value:`${titulo.icone} ${titulo.nome}`, inline:true},
+      ],
+      timestamp:new Date().toISOString()
+    }]
+  };
+  try{ await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}); }
+  catch(e){ /* silencioso na tela final */ }
+}
+
+function renderIfPhaseResult(){
+  if(state.screen === 'phaseResult') render();
+}
+
+/* ============================================================
+   MODAL DE CONFIGURAÇÃO DO WEBHOOK
+   ============================================================ */
+function openModal(){
+  document.getElementById('webhookInput').value = getWebhookUrl();
+  document.getElementById('modalStatus').textContent = '';
+  document.getElementById('modalBackdrop').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('modalBackdrop').classList.remove('show');
+}
+function saveWebhook(){
+  const val = document.getElementById('webhookInput').value.trim();
+  localStorage.setItem('mp_webhook_url', val);
+  document.getElementById('modalStatus').textContent = val ? '✓ Webhook salvo.' : 'Webhook removido.';
+}
+async function testWebhook(){
+  const val = document.getElementById('webhookInput').value.trim();
+  const statusEl = document.getElementById('modalStatus');
+  if(!val){ statusEl.textContent = 'Cole uma URL de webhook primeiro.'; return; }
+  statusEl.textContent = 'Enviando teste...';
+  try{
+    const res = await fetch(val, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:'Missão Proteção 🛡️', content:'🔧 Teste de conexão — Missão Proteção está pronta para enviar respostas!'})
+    });
+    statusEl.textContent = (res.ok || res.status === 204) ? '✓ Conectado com sucesso!' : 'Falha ao conectar (status ' + res.status + ').';
+  }catch(e){
+    statusEl.textContent = 'Erro de conexão. Verifique a URL.';
+  }
+}
+
+/* ============================================================
+   ROTEADOR
+   ============================================================ */
+function render(){
+  const app = document.getElementById('app');
+  let html = '';
+  if(state.screen === 'intro') html = renderIntro();
+  else if(state.screen === 'briefing') html = renderBriefing();
+  else if(state.screen === 'question') html = renderQuestion();
+  else if(state.screen === 'phaseResult') html = renderPhaseResult();
+  else if(state.screen === 'final') html = renderFinal();
+  app.innerHTML = html;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+render();
+</script>
+</body>
+</html>
